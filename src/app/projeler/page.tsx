@@ -3,7 +3,8 @@ import { pageMeta } from "@/lib/metadata";
 import { PageHero } from "@/components/sections/PageHero";
 import { ContactFinale } from "@/components/sections/ContactFinale";
 import { ProjectsGrid } from "@/components/sections/ProjectsGrid";
-import { site } from "@/content/site";
+import { notFound } from "next/navigation";
+import { sheetOf, site } from "@/content/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Projeler",
@@ -12,10 +13,12 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function ProjelerPage() {
+  // Bölüm kapalıyken bu adres 404 döner (bkz. site.features.projects).
+  if (!site.features.projects) notFound();
   return (
     <>
       <PageHero
-        sheet="04"
+        sheet={sheetOf("/projeler")}
         eyebrow="Projeler"
         lines={["Her proje", <>bir <em className="italic text-brand">pafta.</em></>]}
         lead="Tamamlanan ve devam eden işlerimiz; türü, konumu ve durumuyla teknik bir kayıt olarak."

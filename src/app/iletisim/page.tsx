@@ -5,7 +5,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { ProjectRequestForm } from "@/components/contact/ProjectRequestForm";
 import { MapFacade } from "@/components/contact/MapFacade";
 import { MagneticButton } from "@/components/motion/MagneticButton";
-import { directionsHref, site, whatsappHref } from "@/content/site";
+import { directionsHref, sheetOf, site, whatsappHref } from "@/content/site";
 
 export const metadata: Metadata = pageMeta({
   title: "İletişim",
@@ -18,7 +18,7 @@ export default function IletisimPage() {
   return (
     <>
       <PageHero
-        sheet="05"
+        sheet={sheetOf("/iletisim")}
         eyebrow="İletişim"
         lines={["Bir telefon,", <>bir <em className="italic text-brand">keşif,</em></>, "bir plan."]}
         lead="İlk görüşmede ihtiyacınızı dinliyor, gerekirse yerinde keşif için randevu planlıyoruz."

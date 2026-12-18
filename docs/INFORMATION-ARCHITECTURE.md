@@ -9,7 +9,7 @@ Tüm firma verisi: `src/content/site.ts`. Başka firmaya uyarlamada yalnızca bu
 | `/` | Güven + yönlendirme; aramaya dönüştürme |
 | `/kurumsal` | Firma yaklaşımı, ilkeler, yerel odak |
 | `/hizmetler` | Hizmet kapsamları (SEO: "Afyonkarahisar inşaat firması", "kaba inşaat taşeron Afyon", "müteahhit Afyonkarahisar") |
-| `/projeler` | Pafta formatında proje portföyü (firma verisi gelene dek yer tutucu) |
+| `/projeler` | Pafta formatında proje portföyü — **şu an kapalı** (`site.features.projects = false`); gerçek projeler gelince açılır |
 | `/iletisim` | Telefon, WhatsApp proje formu, adres, harita |
 
 ## Ana sayfa bölümleri (ritim: açık → açık/editoryal → liste → koyu pin → yatay → bordo → koyu)
@@ -18,7 +18,7 @@ Tüm firma verisi: `src/content/site.ts`. Başka firmaya uyarlamada yalnızca bu
 2. **Tanım (Manifesto)** — Kaydırmayla dolan büyük editoryal paragraf + firma künye tablosu (merkez, iletişim, hizmet alanı). Amaç: kim olduğumuzu tek nefeste söylemek.
 3. **Hizmetler dizini** — 01–04 numaralı satırlar, tam genişlik. Amaç: taranabilir kapsam; her satır `/hizmetler#...`'e gider.
 4. **Süreç (Sticky story)** — Koyu zemin. Solda sabit çizim: arsa → aks → temel → karkas → teslim. Sağda 5 adım. Amaç: belirsizliği azaltmak (inşaat müşterisinin en büyük kaygısı).
-5. **Projeler (yatay kaydırma)** — Pafta kartları. CTA: tüm projeler.
+5. **Projeler (yatay kaydırma)** — Pafta kartları. CTA: tüm projeler. *(Şu an kapalı; bkz. `site.features.projects`.)*
 6. **İlkeler bandı** — Bordo zemin, 4 ilke. Amaç: vaat değil, çalışma biçimi.
 7. **İletişim finali** — Dev telefon numarası, manyetik Ara butonu, WhatsApp, yol tarifi, adres.
 

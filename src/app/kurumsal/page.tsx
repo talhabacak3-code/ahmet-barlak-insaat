@@ -5,7 +5,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Principles } from "@/components/sections/Principles";
 import { ContactFinale } from "@/components/sections/ContactFinale";
 import { LivingSkyline } from "@/components/drawings/LivingSkyline";
-import { site } from "@/content/site";
+import { sheetOf, site } from "@/content/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Kurumsal",
@@ -17,7 +17,7 @@ export default function KurumsalPage() {
   return (
     <>
       <PageHero
-        sheet="02"
+        sheet={sheetOf("/kurumsal")}
         eyebrow="Kurumsal"
         lines={[
           "Hesapla başlayan,",

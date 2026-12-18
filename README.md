@@ -23,7 +23,7 @@ Proje görselleri eklerken yolu `/` ile başlatın (örn. `/projeler/konut-01.jp
 
 ## Başka bir inşaat firmasına uyarlama
 
-1. **`src/content/site.ts`** — firma adı, telefon, adres, WhatsApp, hizmetler, süreç, ilkeler, projeler. Tüm sayfalar buradan beslenir.
+1. **`src/content/site.ts`** — `features.projects` ile Projeler bölümü açılır/kapanır (şu an kapalı: menü, ana sayfa bölümü ve site haritasından çıkar, `/projeler` 404 gösterir). Firma adı, telefon, adres, WhatsApp, hizmetler, süreç, ilkeler, projeler. Tüm sayfalar buradan beslenir.
 2. **Logo** — `public/brand/logo-orijinal.jpg` (orijinal) → `public/brand/logo.png` (kırpılmış, şeffaf zemin) ve `src/app/icon.png` / `apple-icon.png` (yalnız sembol). Bileşen: `src/components/brand/Logo.tsx`.
 3. **Renk** — `src/app/globals.css` içindeki `--color-brand*` token'ları (marka rengi) ve gerekirse `--color-paper`.
 4. **Hero sloganı** — `src/components/sections/Hero.tsx` ve `src/app/opengraph-image.tsx`.

@@ -5,7 +5,7 @@ import { ProcessStory } from "@/components/sections/ProcessStory";
 import { ContactFinale } from "@/components/sections/ContactFinale";
 import Image from "next/image";
 import { WhatsAppIcon } from "@/components/brand/WhatsAppIcon";
-import { asset, serviceHref, site } from "@/content/site";
+import { asset, serviceHref, sheetOf, site } from "@/content/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Hizmetler",
@@ -17,7 +17,7 @@ export default function HizmetlerPage() {
   return (
     <>
       <PageHero
-        sheet="03"
+        sheet={sheetOf("/hizmetler")}
         eyebrow="Hizmetler"
         lines={["Keşiften", <em key="t" className="italic text-brand">teslime,</em>, "tek masa."]}
         lead="Her hizmet, aynı mühendislik disipliniyle ve aynı ekip tarafından yönetilir. Kapsamı projenize göre birlikte belirleriz."

@@ -48,7 +48,22 @@ const address = {
   country: "TR",
 };
 
+/**
+ * Bölüm aç/kapa. Projeler: firmanın gerçek proje bilgileri ve fotoğrafları gelene kadar kapalı.
+ * true yapıldığında ana sayfa bölümü, /projeler sayfası, menü ve site haritası geri gelir.
+ */
+const features = { projects: false };
+
+/** Menü; pafta numaraları görünen sıraya göre verilir (02'den başlar). */
+const nav = [
+  { href: "/kurumsal", label: "Kurumsal" },
+  { href: "/hizmetler", label: "Hizmetler" },
+  ...(features.projects ? [{ href: "/projeler", label: "Projeler" }] : []),
+  { href: "/iletisim", label: "İletişim" },
+].map((item, i) => ({ ...item, sheet: String(i + 2).padStart(2, "0") }));
+
 export const site = {
+  features,
   name: "Ahmet Barlak İnşaat & Mühendislik",
   shortName: "Ahmet Barlak İnşaat",
   wordmark: "ahmet barlak",
@@ -67,12 +82,7 @@ export const site = {
   coordinates: "38°45′ K · 30°32′ D",
   serviceArea: "Afyonkarahisar ve çevresi",
 
-  nav: [
-    { href: "/kurumsal", label: "Kurumsal", sheet: "02" },
-    { href: "/hizmetler", label: "Hizmetler", sheet: "03" },
-    { href: "/projeler", label: "Projeler", sheet: "04" },
-    { href: "/iletisim", label: "İletişim", sheet: "05" },
-  ],
+  nav,
 
   // Firmanın belirttiği hizmet kalemleri. Açıklama ve kapsam metinleri genel tanımlardır — firmadan teyit alınmalı.
   services: [
@@ -143,6 +153,9 @@ export const site = {
     { slug: "tadilat-01", code: "TDL-01", title: "Cephe Yenileme", type: "Tadilat", location: "Afyonkarahisar", status: "Bilgi eklenecek", drawing: { floors: 4, bays: 3, roof: "flat", scaffold: true }, placeholder: true },
   ] satisfies Project[],
 };
+
+/** Sayfanın menüdeki pafta numarası (menüde yoksa "—"). */
+export const sheetOf = (href: string) => site.nav.find((n) => n.href === href)?.sheet ?? "—";
 
 export const whatsappHref = (text?: string) =>
   site.whatsapp ? `https://wa.me/${site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}` : null;

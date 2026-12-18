@@ -5,6 +5,7 @@ import { ProcessStory } from "@/components/sections/ProcessStory";
 import { ProjectsRail } from "@/components/sections/ProjectsRail";
 import { Principles } from "@/components/sections/Principles";
 import { ContactFinale } from "@/components/sections/ContactFinale";
+import { site } from "@/content/site";
 
 export default function HomePage() {
   return (
@@ -13,7 +14,7 @@ export default function HomePage() {
       <Manifesto />
       <ServicesIndex />
       <ProcessStory />
-      <ProjectsRail />
+      {site.features.projects && <ProjectsRail />}
       <Principles />
       <ContactFinale />
     </>
