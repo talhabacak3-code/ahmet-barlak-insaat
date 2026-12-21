@@ -68,7 +68,13 @@ export const site = {
   shortName: "Ahmet Barlak İnşaat",
   wordmark: "ahmet barlak",
   tagline: "inşaat & mühendislik",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  // Kanonik adres. Değişken tanımlı değilse (örn. Cloudflare) yayındaki GitHub Pages adresi kullanılır.
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.NODE_ENV === "production"
+      ? "https://talhabacak3-code.github.io/ahmet-barlak-insaat"
+      : "http://localhost:3000")
+  ).replace(/\/$/, ""),
   description:
     "Afyonkarahisar merkezli inşaat ve mühendislik firması. Kaba inşaat taşeronluğu, müteahhitlik, proje yönetimi ve anahtar teslim uygulama hizmetlerinde tek muhatap.",
   phone: { display: "0532 270 80 47", href: "tel:+905322708047", e164: "+905322708047" },

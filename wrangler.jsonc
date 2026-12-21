@@ -1,0 +1,12 @@
+// Cloudflare Workers: site statik export'tur (out/), sunucu kodu yoktur.
+// Bu dosya olmazsa wrangler projeyi sunuculu Next.js sanıp OpenNext kurmaya çalışır ve derleme hata verir.
+{
+  "name": "ahmet-barlak-insaat",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
