@@ -8,7 +8,7 @@ import { MagneticButton } from "@/components/motion/MagneticButton";
 import { directionsHref, sheetOf, site, whatsappHref } from "@/content/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "İletişim",
+  title: "İletişim ve Adres, Afyonkarahisar | Ahmet Barlak İnşaat",
   description: `${site.name} iletişim: ${site.phone.display} · ${site.address.full}`,
   path: "/iletisim/",
 });

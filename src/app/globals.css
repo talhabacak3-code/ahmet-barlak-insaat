@@ -495,9 +495,10 @@ em.accent {
   visibility: hidden;
   animation: failsafe 0s 2.5s forwards;
 }
+/* Maske payı: ş, ç, ğ, p gibi harflerin kuyruğu kesilmesin */
 .rl-mask {
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
 }
 
 @media (prefers-reduced-motion: reduce) {

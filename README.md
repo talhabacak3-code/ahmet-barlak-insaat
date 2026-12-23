@@ -15,11 +15,11 @@ npm run typecheck
 ## Yayın (GitHub Pages)
 
 `main` dalına her push'ta `.github/workflows/deploy.yml` siteyi statik olarak derleyip GitHub Pages'e yayınlar.
-Site repo adıyla alt yolda açılır (`https://<kullanıcı>.github.io/<repo>/`); `NEXT_PUBLIC_BASE_PATH` ve `NEXT_PUBLIC_SITE_URL` iş akışında otomatik ayarlanır.
+Site repo adıyla alt yolda açılır (`https://<kullanıcı>.github.io/<repo>/`); `NEXT_PUBLIC_BASE_PATH` iş akışında ayarlanır. Bu bir kopyadır; kanonik adres olarak alan adını gösterir.
 
-**Cloudflare Workers:** `wrangler.jsonc` siteyi derleyip `out/` klasörünü statik olarak yayınlar (deploy komutu: `npx wrangler deploy`). Cloudflare ana adres olacaksa derleme değişkeni olarak `NEXT_PUBLIC_SITE_URL` tanımlayın; `NEXT_PUBLIC_BASE_PATH` boş kalmalı.
+**Cloudflare Workers:** `wrangler.jsonc` siteyi derleyip `out/` klasörünü statik olarak yayınlar (deploy komutu: `npx wrangler deploy`). Asıl site budur: `https://ahmetbarlakinsaat.com.tr`. Adres `src/content/site.ts` içindeki `url` alanından gelir; `NEXT_PUBLIC_BASE_PATH` boş kalmalı.
 
-**Kendi alan adına geçerken:** Pages ayarlarından alan adını bağlayın, iş akışında `NEXT_PUBLIC_BASE_PATH` değerini boş, `NEXT_PUBLIC_SITE_URL` değerini alan adınız yapın.
+**Alan adı değişirse:** `site.ts` içindeki `url` ve `deploy.yml` içindeki `NEXT_PUBLIC_SITE_URL` değerini güncelleyin.
 
 Proje görselleri eklerken yolu `/` ile başlatın (örn. `/projeler/konut-01.jpg`); alt yol öneki otomatik eklenir.
 

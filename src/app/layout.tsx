@@ -23,11 +23,7 @@ const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter",
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: `${site.name} | Afyonkarahisar`,
-    template: `%s | ${site.shortName}`,
-  },
-  ...pageMeta({ description: site.description, path: "/" }),
+  ...pageMeta({ title: "Afyonkarahisar İnşaat ve Müteahhitlik | Ahmet Barlak İnşaat", description: site.description, path: "/" }),
   applicationName: site.shortName,
   formatDetection: { telephone: false },
 };

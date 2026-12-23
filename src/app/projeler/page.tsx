@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 import { sheetOf, site } from "@/content/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Projeler",
+  title: "Projeler | Ahmet Barlak İnşaat",
   description: `${site.name} proje portföyü: Afyonkarahisar'da tamamlanan ve devam eden projeler.`,
   path: "/projeler/",
 });

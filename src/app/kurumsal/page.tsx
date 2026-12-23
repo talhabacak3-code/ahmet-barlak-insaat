@@ -8,7 +8,7 @@ import { LivingSkyline } from "@/components/drawings/LivingSkyline";
 import { sheetOf, site } from "@/content/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Kurumsal",
+  title: "Afyonkarahisar İnşaat Mühendislik Firması | Ahmet Barlak",
   description: `${site.name} hakkında: Afyonkarahisar merkezli inşaat ve mühendislik firmasının çalışma yaklaşımı ve ilkeleri.`,
   path: "/kurumsal/",
 });

@@ -18,9 +18,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # Kendi alan adınıza geçtiğinizde NEXT_PUBLIC_BASE_PATH'i boş bırakın, SITE_URL'i alan adıyla değiştirin.
+      # Asıl site Cloudflare'deki alan adıdır; bu kopya kanonik adres olarak onu gösterir.
       NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
-      NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      NEXT_PUBLIC_SITE_URL: https://ahmetbarlakinsaat.com.tr
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

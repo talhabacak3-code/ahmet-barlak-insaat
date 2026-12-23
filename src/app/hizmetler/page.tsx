@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/metadata";
 import { PageHero } from "@/components/sections/PageHero";
 import { ProcessStory } from "@/components/sections/ProcessStory";
+import { Faq } from "@/components/sections/Faq";
 import { ContactFinale } from "@/components/sections/ContactFinale";
-import Image from "next/image";
 import { WhatsAppIcon } from "@/components/brand/WhatsAppIcon";
 import { asset, serviceHref, sheetOf, site } from "@/content/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Hizmetler",
+  title: "Afyon Kaba İnşaat, Müteahhitlik, Anahtar Teslim | Ahmet Barlak",
   description: "Afyonkarahisar'da kaba inşaat taşeronluk hizmeti, müteahhitlik hizmeti, proje yönetimi ve danışmanlığı ile anahtar teslim uygulama hizmetleri.",
   path: "/hizmetler/",
 });
@@ -43,14 +43,20 @@ export default function HizmetlerPage() {
             <article key={s.slug} id={s.slug} aria-labelledby={`${s.slug}-baslik`} className="grid scroll-mt-24 gap-8 border-b hairline py-16 last:border-b-0 md:grid-cols-9 md:gap-6 md:py-24">
               <span className="label text-brand md:col-span-9">Hizmet {String(i + 1).padStart(2, "0")}</span>
               <figure className="relative aspect-[16/10] overflow-hidden bg-paper-2 md:col-span-9 md:aspect-[21/9]" data-reveal="fade">
-                <Image
-                  src={asset(s.image)}
-                  alt={s.imageAlt}
-                  fill
-                  sizes="(min-width: 1024px) 68vw, 100vw"
-                  priority={i === 0}
-                  className="object-cover"
-                />
+                {/* next/image statik export'ta küçük sürüm üretmediği için mobil görsel elle verilir */}
+                <picture>
+                  <source media="(max-width: 767px)" srcSet={asset(s.image.replace(".webp", "-800.webp"))} />
+                  <img
+                    src={asset(s.image)}
+                    width={1600}
+                    height={1195}
+                    alt={s.imageAlt}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    fetchPriority={i === 0 ? "high" : "auto"}
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                </picture>
                 <figcaption className="label absolute bottom-0 right-0 bg-paper/85 px-3 py-1.5 text-[0.62rem] text-muted">Temsili görsel</figcaption>
               </figure>
               <h2 id={`${s.slug}-baslik`} data-reveal="lines" className="display text-h2 md:col-span-6">
@@ -89,6 +95,7 @@ export default function HizmetlerPage() {
       </div>
 
       <ProcessStory />
+      <Faq />
       <ContactFinale />
     </>
   );

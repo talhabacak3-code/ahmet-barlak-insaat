@@ -30,7 +30,7 @@ export function ScrollEffects() {
           onSplit(self) {
             gsap.set(el, { visibility: "visible" });
             return gsap.from(self.lines, {
-              yPercent: 112,
+              yPercent: 125,
               duration: 1.15,
               stagger: 0.08,
               delay: Number(el.dataset.delay ?? 0),

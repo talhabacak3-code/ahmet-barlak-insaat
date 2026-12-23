@@ -12,7 +12,7 @@ export type Service = {
   short: string;
   description: string;
   scope: string[];
-  /** /public altındaki görsel (1600px). Küçük kare için aynı adın "-thumb" sürümü kullanılır. */
+  /** /public altındaki görsel (1600px). Aynı adın "-800" (mobil) ve "-thumb" (küçük kare) sürümleri de bulunmalı. */
   image: string;
   imageAlt: string;
 };
@@ -68,11 +68,11 @@ export const site = {
   shortName: "Ahmet Barlak İnşaat",
   wordmark: "ahmet barlak",
   tagline: "inşaat & mühendislik",
-  // Kanonik adres. Değişken tanımlı değilse (örn. Cloudflare) yayındaki GitHub Pages adresi kullanılır.
+  // Kanonik adres: firmanın alan adı. GitHub Pages kopyası da bu adresi asıl adres olarak gösterir.
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.NODE_ENV === "production"
-      ? "https://talhabacak3-code.github.io/ahmet-barlak-insaat"
+      ? "https://ahmetbarlakinsaat.com.tr"
       : "http://localhost:3000")
   ).replace(/\/$/, ""),
   description:
@@ -140,6 +140,30 @@ export const site = {
     { title: "Ruhsat & Planlama", text: "Resmi süreçler yürütülür, iş programı ve tedarik planı hazırlanır." },
     { title: "Uygulama", text: "Temelden çatıya kaba ve ince işler, planlanan iş programına göre ilerler." },
     { title: "Teslim & Destek", text: "Kontroller tamamlanır, yapı teslim edilir. Teslimden sonra da ulaşılabilir kalırız." },
+  ],
+
+  // Hizmetler sayfasındaki sorular. Yanıtlar yukarıdaki kapsamlara dayanır — firmadan teyit alınmalı.
+  faq: [
+    {
+      question: "Kaba inşaat neleri kapsar?",
+      answer: "Kaba inşaat; temel imalatını, kalıp, demir ve beton işlerini, betonarme karkası ve duvar işlerini kapsar. Tesisat ve ince işler bu kapsamın dışındadır.",
+    },
+    {
+      question: "Anahtar teslim ile kaba inşaat arasındaki fark nedir?",
+      answer: "Kaba inşaat yapının taşıyıcı sistemini ve duvarlarını kapsar. Anahtar teslim uygulamada tesisat koordinasyonu, ince işler, dış cephe ve teslim öncesi kontroller de aynı sözleşmeye girer.",
+    },
+    {
+      question: "Afyonkarahisar'da kat karşılığı çalışıyor musunuz?",
+      answer: "Evet. Müteahhitlik hizmetimiz kat karşılığı projeleri de kapsar. Koşullar, arsa yerinde incelendikten sonra birlikte görüşülür.",
+    },
+    {
+      question: "Ruhsat ve iskân işlemlerini kim takip eder?",
+      answer: "Müteahhitlik hizmetinde ruhsat ve iskân süreçlerinin takibi kapsama dahildir. Resmi süreçleri şantiyeyle aynı plan içinde yürütürüz.",
+    },
+    {
+      question: "Hangi bölgelerde çalışıyorsunuz?",
+      answer: "Afyonkarahisar ve çevresinde çalışıyoruz. Merkezimiz Karaman Mahallesi, Leylak Caddesi'nde.",
+    },
   ],
 
   principles: [
