@@ -50,6 +50,15 @@ const jsonLd = {
     addressCountry: site.address.country,
   },
   logo: `${site.url}/brand/logo.png`,
+  image: `${site.url}/og.png`,
+  sameAs: site.social.map((s) => s.href),
+  hasMap: site.mapHref,
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: site.hours.days,
+    opens: site.hours.opens,
+    closes: site.hours.closes,
+  },
   areaServed: { "@type": "City", name: "Afyonkarahisar" },
 };
 

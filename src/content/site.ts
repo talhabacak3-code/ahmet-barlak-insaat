@@ -85,6 +85,14 @@ export const site = {
     lines: [`${address.district}, ${address.street}`, `${address.postalCode} ${address.city} ${address.locality} / ${address.city}`],
     full: `${address.district}, ${address.street}, ${address.postalCode} ${address.city} ${address.locality}/${address.city}`,
   },
+  // Google işletme kartından (25.12.2026). Değişirse kartla birlikte güncelleyin.
+  hours: { label: "Pazartesi–Cumartesi, 09:00–18:00", days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "18:00" },
+  social: [
+    { label: "Instagram", href: "https://www.instagram.com/ahmetbarlakinsaatt/" },
+    { label: "Facebook", href: "https://www.facebook.com/ahmetbarlakinsaat" },
+  ],
+  /** Google işletme kartının kalıcı harita bağlantısı. */
+  mapHref: "https://www.google.com/maps?cid=14846474688833965149",
   coordinates: "38°45′ K · 30°32′ D",
   serviceArea: "Afyonkarahisar ve çevresi",
 

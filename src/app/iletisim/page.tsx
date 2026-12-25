@@ -54,6 +54,22 @@ export default function IletisimPage() {
                 Yol tarifi al ↗
               </a>
             </div>
+            <div>
+              <p className="label text-muted">Çalışma saatleri</p>
+              <p className="mt-3 text-lg leading-relaxed">{site.hours.label}</p>
+            </div>
+            <div>
+              <p className="label text-muted">Sosyal medya</p>
+              <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-lg">
+                {site.social.map((s) => (
+                  <li key={s.href}>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="u-link">
+                      {s.label} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <MagneticButton
               href={site.phone.href}
               aria-label="Hemen ara"

@@ -71,6 +71,13 @@ export function Footer() {
                   Yol tarifi ↗
                 </a>
               </li>
+              {site.social.map((s) => (
+                <li key={s.href}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="u-link transition-colors hover:text-brand-soft">
+                    {s.label} ↗
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
